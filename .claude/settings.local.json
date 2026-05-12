@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "allow": [
+      "WebFetch(domain:www.tawanok.com)",
+      "Bash(npx prisma *)",
+      "Bash(node prisma/seed.js)",
+      "Bash(node -e \"require\\('@prisma/client'\\).PrismaClient && console.log\\('prisma client ok'\\)\")",
+      "Bash(node -e ' *)"
+    ]
+  }
+}

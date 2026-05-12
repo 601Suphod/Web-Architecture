@@ -1,0 +1,79 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Project {
+  id          Int      @id @default(autoincrement())
+  title       String
+  category    String   // residential | commercial | interior | landscape
+  year        Int
+  area        String?
+  location    String?
+  description String
+  coverImage  String
+  images      String   // JSON array of image paths
+  featured    Boolean  @default(false)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model Category {
+  id          Int      @id @default(autoincrement())
+  slug        String   @unique
+  label       String
+  description String   @default("")
+  order       Int      @default(0)
+  active      Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model Message {
+  id        Int      @id @default(autoincrement())
+  name      String
+  email     String
+  phone     String?
+  message   String
+  read      Boolean  @default(false)
+  createdAt DateTime @default(now())
+}
+
+// Singleton — always use id=1
+model Profile {
+  id              Int      @id @default(1)
+  name            String   @default("")
+  role            String   @default("")
+  headline        String   @default("")
+  bio             String   @default("")
+  photo           String   @default("")
+  email           String   @default("")
+  phone           String   @default("")
+  location        String   @default("")
+  licenseNo       String   @default("")
+  yearsExperience Int      @default(0)
+  projectsCount   Int      @default(0)
+  awardsCount     Int      @default(0)
+  teamSize        Int      @default(0)
+  // JSON-encoded arrays
+  education       String   @default("[]")  // [{year, degree, school}]
+  experience      String   @default("[]")  // [{period, role, company, desc}]
+  awards          String   @default("[]")  // [{year, title, body}]
+  skills          String   @default("[]")  // [string]
+  services        String   @default("[]")  // [{title, desc}]
+  principles      String   @default("[]")  // [{title, desc}]
+  // Pricing calculator
+  pricingTitle    String   @default("ประเมินงบประมาณเบื้องต้น")
+  pricingNote     String   @default("")
+  pricingTiers    String   @default("[]")  // [{name, designFee, constructionPrice}]
+  // social
+  instagram       String   @default("")
+  facebook        String   @default("")
+  linkedin        String   @default("")
+  line            String   @default("")
+  updatedAt       DateTime @updatedAt @default(now())
+}
